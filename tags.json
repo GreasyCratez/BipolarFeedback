@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "bipolar-feedback",
+  "kind": "effect",
+  "style": "multi-fx",
+  "family": "Loop",
+  "tags": ["feedback", "self-oscillation", "drone", "fuzz", "phaser", "pedal-style", "circuit-bent"],
+  "clap": [
+    "audio-effect",
+    "multi-effects",
+    "distortion",
+    "phaser",
+    "reverb",
+    "stereo"
+  ],
+  "vst3": "Fx|Distortion|Reverb"
+}

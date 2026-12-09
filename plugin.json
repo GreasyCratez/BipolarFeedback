@@ -1,0 +1,28 @@
+{
+  "name": "Bipolar Feedback",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "BpFb",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "BIPOLAR FB",
+  "knobs": [
+    { "parameter": 1, "label": "Feed" },
+    { "parameter": 8, "label": "Amt 1" },
+    { "parameter": 2, "label": "Wet" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 3, "label": "Dry" },
+    { "parameter": 4, "label": "Feed +/-" },
+    { "parameter": 5, "label": "Wet +/-" }
+  ],
+  "file32": "VST/bipolar-feedback-arm32.so",
+  "file64": "VST/bipolar-feedback-arm64.so",
+  "description": "An active feedback loop in the style of the Hors d'Oeuvre? pedal: FEED sends the return back into the send (positive or negative), WET and DRY mix the loop with the dry signal (WET has a phase switch), so you get oscillating loops, no-input drones and the difference trick that removes the fundamental. The box's external send / return becomes a tray of three internal loop devices (fuzz, phaser, reverb, delay, pitch, ring, filter, tape, crush), plus a loop delay, a loop tone, a noise floor and a BENT page of circuit bends.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}
