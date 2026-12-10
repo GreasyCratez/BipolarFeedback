@@ -8,9 +8,10 @@ original anywhere in the plugin). The real box sends out to an external chain of
 ours is an internal **tray** of three loop devices you pick, plus a loop delay, a loop tone, a noise floor and a BENT page
 of circuit bends.
 
-- uid `BpFb`, version 0.1.1, effect (stereo in / stereo out), BENT rev GC-53 (olive board, an ouroboros in the copper).
+- uid `BpFb`, version 0.1.2, effect (stereo in / stereo out), BENT rev GC-53 (olive board, an ouroboros in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
-- Status: 0.1.1 built and tested offline 2026-12-09 (new Q-Link banks on PEDAL, see below); not installed on any MPC.
+- Status: 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+- Earlier: 0.1.1 built and tested offline 2026-12-09 (new Q-Link banks on PEDAL, see below); not installed on any MPC.
   0.1.0 is on the Key 61 (2026-12-09), not heard yet.
 
 ## Controls
@@ -162,4 +163,6 @@ Sedgwick Ave (OFL) are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.2** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
+  footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.
 * **0.1.1** (2026-12-09): First release: pedal face, a tray of three loop devices, loop delay, tone and noise floor, BENT page.
