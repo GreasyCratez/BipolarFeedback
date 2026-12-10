@@ -10,9 +10,9 @@ of circuit bends.
 
 - uid `BpFb`, version 0.1.2, effect (stereo in / stereo out), BENT rev GC-53 (olive board, an ouroboros in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
-- Status: 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; not installed on an MPC, not seen there yet.
+- Status: 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 - Earlier: 0.1.1 built and tested offline 2026-12-09 (new Q-Link banks on PEDAL, see below); not installed on any MPC.
-  0.1.0 is on the Key 61 (2026-12-09), not heard yet.
+  0.1.0 was installed on the Key 61 (2026-12-09).
 
 ## Controls
 
@@ -145,7 +145,7 @@ small beside it, "BPFB 1209" where the model code sits. Our outboard panel (dark
 on the second (0.1.0 had FEED and its toggle on one, WET, its toggle, DRY and the footswitch on the other). No knob, toggle,
 LED, footswitch or stamped name moved. To let one frame hold the three knobs, two things of ours moved: FEED's value
 readout sits beside its stamp instead of under it, and the small "BIPOLAR FEEDBACK" stamp went down onto the maker line.
-No change to the sound, the parameters or the MPC Sample knobs. Not seen on the MPC yet.
+No change to the sound, the parameters or the MPC Sample knobs.
 
 ## Contact
 
