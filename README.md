@@ -8,9 +8,11 @@ original anywhere in the plugin). The real box sends out to an external chain of
 ours is an internal **tray** of three loop devices you pick, plus a loop delay, a loop tone, a noise floor and a BENT page
 of circuit bends.
 
-- uid `BpFb`, version 0.1.3, effect (stereo in / stereo out), BENT rev GC-53 (olive board, an ouroboros in the copper).
+- uid `BpFb`, version 0.2.1, effect (stereo in / stereo out), BENT rev GC-53 (olive board, an ouroboros in the copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on. On the MPC Sample it runs as Knob FX (see below).
-- Status: 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
+- Status: 0.2.1 (2026-12-16): BENT Skin now works at normal levels (asymmetric clipping with a DC blocker; before it only added a DC offset). Tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
+- Status: 0.2.0 (2026-12-14): skin only: the pedal as a 3D object on a wooden table (see Look). Q-Links byte-identical to 0.1.3.
+- Earlier: 0.1.2 (2026-12-10): skin only: the status LEDs glow when on and stay dark when off, so a footswitch's state reads at a glance (`tools/led_glow.py`). Built and tested offline 2026-12-10 (validator 0 errors / 0 warnings, host_sim PASS, Q-Links unchanged), released on GitHub 2026-12-10; tested on the MPC Key 61 (MPC OS 3.10.1.12) on 2026-12-10.
 - Earlier: 0.1.1 built and tested offline 2026-12-09 (new Q-Link banks on PEDAL, see below); not installed on any MPC.
   0.1.0 was installed on the Key 61 (2026-12-09).
 
@@ -134,7 +136,19 @@ disk in `process()`; no threads.
 
 ## Look
 
-0.1.0: the face follows the real pedal's photo: a landscape stone-washed aluminium box (1.29 : 1), a large black FEED knob
+0.2.0 (2026-12-14): the pedal as a 3D object (handbook route of Junkz / Howlz 0.2.0). A path-traced plate (Blender, our own
+model, `tools/render_pedal.py`; the print is `tools/face_paint.py`) shows the landscape stone-washed aluminium box with
+hand-stamped capitals, a large gloss-black FEED knob and two smaller WET / DRY knobs with knurled skirts, two chrome mini
+toggles ("+" / "-" stamped either side), a chrome-domed LED, a chrome footswitch and the Greasy.wtf mark bottom left,
+standing on a varnished wooden table (procedural planks, warm light, soft shadow). Live on the pedal: the three engraved
+pointers, both toggles, the LED (lit while engaged) and the footswitch. The Q-Link columns moved to a dark olive control
+deck on the right, in the same four columns and the same order (A knobs, B switches, C tray devices, D tray amounts), with
+LEVEL and NOISE FLOOR touch only under A and B. The BENT page is unchanged. Not in the 3D version: the row of five jacks on
+the box's back edge (the camera looks at the front and the jacks would be hidden) and the knobs' pointed tip (the knob does
+not turn in the render; the pointer is an engraved line). Q-Links.json is byte-identical to 0.1.3; no parameter, binding
+or Q-Link order changed.
+
+0.1.0 (flat skin): the face follows the real pedal's photo: a landscape stone-washed aluminium box (1.29 : 1), a large black FEED knob
 and two medium WET / DRY knobs with a pointed tip and a knurled skirt (a white line on FEED), two chrome mini toggles with
 "+" and "-" stamped either side, a domed LED and a chrome footswitch lower right, five jacks on the top edge (9V, RTN, SND,
 OUT, IN), hand-stamped capitals. Our "GREASYCRATEZ" stamp where the maker's name sits (bottom left), "BIPOLAR FEEDBACK"
@@ -163,6 +177,9 @@ Sedgwick Ave (OFL) are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.2.1** (2026-12-16): BENT Skin is an asymmetric waveshape (positive half clipped harder, then a DC blocker); Skin 0 is unchanged. Tested on the MPC Key 61 (2026-12-17).
+* **0.2.0** (2026-12-14): A new 3D pedal skin on a wooden table (the route of Howlz / Junkz) with a control deck for the Q-Link
+  columns. Skin only: the sound, parameters, Q-Links and MPC Sample knobs are unchanged. Tested on the MPC Key 61 with 0.2.1 (2026-12-17).
 * **0.1.3** (2026-12-12): Picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.2** (2026-12-10): The status LED now glows when the pedal is on and stays dark when it is off, so the
   footswitch's state reads at a glance on the MPC screen. Skin only: sound, parameters and Q-Links unchanged.

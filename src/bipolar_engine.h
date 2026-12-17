@@ -344,6 +344,7 @@ public:
         aToneLp_ = 1.0f - std::exp(-2.0f * kPi * 1200.0f / fs_);
         rDc_ = 1.0f - 2.0f * kPi * 14.0f / fs_;
         rWetDc_ = 1.0f - 2.0f * kPi * 1.5f / fs_;
+        rSkDc_ = 1.0f - 2.0f * kPi * 20.0f / fs_;
         for (auto& row : dev_) for (auto& d : row) d.setRate(fs_);
         reset();
     }
@@ -355,7 +356,7 @@ public:
         fbW_ = 0;
         for (int c = 0; c < 2; ++c)
         {
-            rd_[c] = 0.0f; toneLp_[c] = 0.0f; dcX_[c] = dcY_[c] = 0.0f; wdcX_[c] = wdcY_[c] = 0.0f; odcX_[c] = odcY_[c] = 0.0f; gnawHold_[c] = 0.0f;
+            rd_[c] = 0.0f; toneLp_[c] = 0.0f; dcX_[c] = dcY_[c] = 0.0f; wdcX_[c] = wdcY_[c] = 0.0f; odcX_[c] = odcY_[c] = 0.0f; skDcX_[c] = skDcY_[c] = 0.0f; gnawHold_[c] = 0.0f;
         }
         noiseS_ = 0x1234ABCDu; shedS_ = 0x9E3779B9u; shedHold_ = 0; shedGate_ = 1.0f; shedTgt_ = 1.0f; coilPh_ = 0.0f;
         gnawCnt_ = 0; first_ = true; bad_ = false;
@@ -478,8 +479,21 @@ private:
             float snd = x + feed_ * fbv;
             if (nz > 0.0f) snd += n1;
             if (hz > 0.0f) snd += hz * n2;
-            snd += 0.3f * bSkin_;
-            snd = softLimit(snd, 0.6f, 1.0f);
+            if (bSkin_ > 0.0f)
+            {   // Skin: lopsided clipping. The positive half gets up to 3x gain and the negative half is eased,
+                // so the limiter clips one side much harder (even harmonics) at normal levels. A 20 Hz DC
+                // blocker then removes the mean the lopsided clip leaves. Skin 0 skips all of this.
+                snd *= snd > 0.0f ? 1.0f + 2.0f * bSkin_ : 1.0f - 0.4f * bSkin_;
+                snd = softLimit(snd, 0.6f, 1.0f);
+                const float sy = snd - skDcX_[c] + rSkDc_ * skDcY_[c];
+                skDcX_[c] = snd; skDcY_[c] = sy;
+                snd = sy;
+            }
+            else
+            {
+                skDcX_[c] = skDcY_[c] = 0.0f;
+                snd = softLimit(snd, 0.6f, 1.0f);
+            }
             if (!(std::fabs(snd) < 16.0f)) { bad_ = true; snd = 0.0f; }
             float r = chain(c, snd);
             r = softLimit(r, 0.6f, 1.0f);
@@ -543,7 +557,8 @@ private:
 
     Settings s_;
     float fs_ = 48000.0f, chunkSec_ = 0.0003f, cByp_ = 0.005f, cGain_ = 0.001f, cDelay_ = 0.0005f, cGate_ = 0.002f;
-    float aToneLp_ = 0.1f, rDc_ = 0.998f, rWetDc_ = 0.9998f;
+    float aToneLp_ = 0.1f, rDc_ = 0.998f, rWetDc_ = 0.9998f, rSkDc_ = 0.997f;
+    float skDcX_[2] = { 0, 0 }, skDcY_[2] = { 0, 0 };
     Device dev_[2][3];
     std::vector<float> fbBuf_[2];
     int fbW_ = 0;
