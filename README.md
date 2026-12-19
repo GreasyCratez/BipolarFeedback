@@ -1,5 +1,7 @@
 # Bipolar Feedback
 
+![BipolarFeedback](docs/screenshots/bipolar-feedback.png)
+
 An active feedback loop for Akai MPC standalones: **FEED** sends the loop's return back into its own send (positive or
 negative), **WET** and **DRY** mix the loop with the dry signal (WET with a phase switch), so you get squeals and
 self-oscillating loops, **no-input drones**, and the **difference trick** that removes the fundamental. Modelled on the
